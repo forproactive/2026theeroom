@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수업 알림 · 한서고 2026.05.17</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1c1c2e;
+    --ink-light: #4a4a6a;
+    --ink-faint: #8888aa;
+    --cream: #faf8f4;
+    --gold: #c9a84c;
+    --gold-light: #f0e6c8;
+    --teal: #2a7f8f;
+    --teal-light: #e8f4f6;
+    --rose: #c0445a;
+    --line: #e8e4dc;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  .site-header {
+    background: var(--ink);
+    padding: 28px 24px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--teal), var(--rose));
+  }
+  .header-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header-school {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .header-meta {
+    margin-top: 10px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .header-meta span {
+    font-size: 12px;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .header-meta span::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .content {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section {
+    margin-top: 24px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(28,28,46,0.07);
+    animation: fadeUp 0.5s ease both;
+  }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .section-body {
+    padding: 18px 20px;
+  }
+
+  /* Score */
+  .score-card {
+    background: linear-gradient(135deg, var(--teal) 0%, #1a5f6e 100%);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .score-label {
+    color: rgba(255,255,255,0.65);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .score-test-name {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .score-number {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .score-unit {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    margin-left: 2px;
+  }
+
+  /* Class list */
+  .class-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .class-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .class-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+  .class-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-light);
+  }
+
+  /* Notice */
+  .notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .notice-item {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* Footer */
+  .footer {
+    max-width: 600px;
+    margin: 36px auto 0;
+    padding: 0 20px;
+    text-align: center;
+  }
+  .footer-slogan {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 13px;
+    color: var(--ink-faint);
+    letter-spacing: 1px;
+  }
+  .footer-slogan strong {
+    color: var(--gold);
+  }
+  .footer-line {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #bbb;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-label">수업 알림</div>
+  <div class="header-school">한서고 · 국어</div>
+  <div class="header-meta">
+    <span>2026년 5월 17일 (일)</span>
+    <span>효은 선생님</span>
+  </div>
+</header>
+
+<div class="content">
+
+  <!-- 테스트 결과 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#e8f4f6;">📊</div>
+      <div class="section-title">테스트 결과</div>
+    </div>
+    <div class="section-body">
+      <div class="score-card">
+        <div>
+          <div class="score-label">Test</div>
+          <div class="score-test-name">1차 복습 테스트</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="score-label">반 평균</div>
+          <div class="score-number">13.5<span class="score-unit">점</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 수업 내용 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#fef9ec;">📖</div>
+      <div class="section-title">오늘 수업 내용</div>
+    </div>
+    <div class="section-body">
+      <ul class="class-list">
+        <li class="class-item"><div class="class-dot"></div><div class="class-text">나희덕 「그 복숭아나무 곁으로」 작품 분석</div></li>
+        <li class="class-item"><div class="class-dot"></div><div class="class-text">정지용 「향수」 운율·이미지 정리</div></li>
+        <li class="class-item"><div class="class-dot"></div><div class="class-text">수능 기출 3문항 풀이 및 해설</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 공지사항 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#fdeef1;">📌</div>
+      <div class="section-title">공지사항</div>
+    </div>
+    <div class="section-body">
+      <div class="notice-list">
+        <div class="notice-item">다음 수업: 5월 19일 (월)</div>
+        <div class="notice-item">모의고사 대비 특강: 5월 24일 (토) 오전 10시</div>
+        <div class="notice-item">교재 p.45~60 예습 부탁드립니다</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-slogan"><strong>실력은 무기</strong> · 사랑은 뿌리</div>
+  <div class="footer-line">효은 선생님 · 국어 전문 학원</div>
+</div>
+
+</body>
+</html>
